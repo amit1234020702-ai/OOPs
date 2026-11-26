@@ -1,0 +1,320 @@
+# **Top 20 Spring Framework Interview Questions with Answers**
+
+These questions are important for a Fresher Java Backend Developer / Spring Boot Developer interview.
+
+I'll provide simple English answers that you can easily understand and speak in an interview.
+
+## **1. What is Spring Framework?**
+
+**Answer:**
+
+Spring Framework is an open-source Java framework used to develop enterprise-level applications. It makes Java development easier by providing features like IoC, Dependency Injection, transaction management, and database integration.
+
+## **2. Why do we use Spring Framework?**
+
+**Answer:**
+
+We use Spring Framework because it simplifies application development. It provides loose coupling, Dependency Injection, easy database integration, transaction management, and better code maintainability.
+
+## **3. What is IoC (Inversion of Control)?**
+
+**Answer:**
+
+IoC stands for Inversion of Control. It is a principle in which the control of creating and managing objects is transferred from the developer to the Spring Container.
+
+**Example:** Instead of creating objects manually using `new`, Spring creates and manages them.
+
+## **4. What is Dependency Injection (DI)?**
+
+**Answer:**
+
+Dependency Injection is a design pattern in which an object receives its required dependencies from an external source instead of creating them itself.
+
+It helps achieve loose coupling and makes code easier to maintain.
+
+## **5. What is a Spring Container?**
+
+**Answer:**
+
+Spring Container is the core part of the Spring Framework. It is responsible for creating, configuring, and managing Spring Beans.
+
+The two main container interfaces are:
+
+- BeanFactory
+- ApplicationContext
+
+## **6. What is a Spring Bean?**
+
+**Answer:**
+
+A Spring Bean is an object that is created, configured, and managed by the Spring IoC Container.
+
+We can create Spring Beans using annotations like `@Component`, `@Service`, `@Repository`, or the `@Bean` annotation.
+
+## **7. What is ApplicationContext?**
+
+**Answer:**
+
+ApplicationContext is an interface in Spring that represents the IoC Container.
+
+It manages Spring Beans and provides additional features like event handling, internationalization, and resource loading.
+
+## **8. What is BeanFactory?**
+
+**Answer:**
+
+BeanFactory is the basic IoC Container in Spring. It is responsible for creating and managing Spring Beans.
+
+It provides basic Dependency Injection functionality.
+
+## **9. What is @Autowired?**
+
+**Answer:**
+
+`@Autowired` is an annotation used to automatically inject dependencies into a Spring Bean.
+
+Spring finds the required Bean and injects it into the class.
+
+**Example:**
+
+```
+@Component
+public class StudentService {
+
+    @Autowired
+    private StudentRepository studentRepository;
+
+}
+```
+
+## **10. What is @Component?**
+
+**Answer:**
+
+`@Component` is an annotation used to mark a Java class as a Spring-managed Bean.
+
+Spring automatically detects this class through component scanning and creates its object.
+
+**Example:**
+
+```
+@Component
+public class StudentService {
+}
+```
+
+## **11. What is @Configuration?**
+
+**Answer:**
+
+`@Configuration` is an annotation used to define a configuration class in Spring.
+
+It is generally used with `@Bean` methods to manually define Spring Beans.
+
+**Example:**
+
+```
+@Configuration
+public class AppConfig {
+
+    @Bean
+    public Student student() {
+        return new Student();
+    }
+}
+```
+
+## **12. What is @Bean?**
+
+**Answer:**
+
+`@Bean` is a method-level annotation used to manually register an object as a Spring Bean.
+
+It is generally used inside a class annotated with `@Configuration`.
+
+**Example:**
+
+```
+@Bean
+public Student student() {
+    return new Student();
+}
+```
+
+## **13. What is Bean Lifecycle?**
+
+**Answer:**
+
+Bean Lifecycle describes the complete process of a Spring Bean, from its creation to its destruction.
+
+Main steps:
+
+1. Bean Instantiation
+2. Dependency Injection
+3. Initialization
+4. Bean Ready to Use
+5. Destruction
+
+Important lifecycle annotations:
+
+- `@PostConstruct` – Executes after initialization.
+- `@PreDestroy` – Executes before destruction.
+
+## **14. What is Bean Scope?**
+
+**Answer:**
+
+Bean Scope defines how many instances of a Spring Bean are created and how long they are available.
+
+Important Bean Scopes:
+
+| Scope       | Meaning                                              |
+| ----------- | ---------------------------------------------------- |
+| Singleton   | One instance per Spring IoC Container (default)      |
+| Prototype   | A new instance whenever requested from the container |
+| Request     | One instance per HTTP request                        |
+| Session     | One instance per HTTP session                        |
+| Application | One instance per ServletContext                      |
+| WebSocket   | One instance per WebSocket session                   |
+
+## **15. What is AOP (Aspect-Oriented Programming)?**
+
+**Answer:**
+
+AOP stands for Aspect-Oriented Programming.
+
+It is used to separate common functionalities from business logic, such as logging, security, transaction management, and exception monitoring.
+
+This helps reduce code duplication.
+
+## **16. What is Spring MVC?**
+
+**Answer:**
+
+Spring MVC is a web framework that follows the Model-View-Controller design pattern.
+
+It is used to develop web applications and REST APIs.
+
+Its main components are:
+
+- Model
+- View
+- Controller
+- DispatcherServlet
+
+## **17. What is DispatcherServlet?**
+
+**Answer:**
+
+DispatcherServlet is the front controller in Spring MVC.
+
+It receives incoming HTTP requests and forwards them to the appropriate Controller to process the request.
+
+**Flow:**
+
+Client Request
+
+DispatcherServlet
+
+Controller
+
+Service Layer
+
+Repository / Database
+
+## **18. What is @Qualifier?**
+
+**Answer:**
+
+`@Qualifier` is used with Dependency Injection when multiple Beans of the same type are available.
+
+It helps Spring identify which specific Bean should be injected.
+
+**Example:**
+
+```
+@Component("emailService")
+class EmailService implements MessageService {
+}
+
+@Component("smsService")
+class SmsService implements MessageService {
+}
+
+@Service
+class NotificationService {
+
+    @Autowired
+    @Qualifier("emailService")
+    private MessageService messageService;
+}
+```
+
+Here, Spring injects the `emailService` Bean.
+
+## **19. What is @Primary?**
+
+**Answer:**
+
+`@Primary` is used to give higher priority to a particular Bean when multiple Beans of the same type are available.
+
+**Example:**
+
+```
+@Component
+@Primary
+public class EmailService implements MessageService {
+}
+```
+
+Now Spring prefers EmailService when resolving an ambiguous dependency, unless a more specific qualifier is provided.
+
+## **20. What is the difference between Spring and Spring Boot?**
+
+**Answer:**
+
+Spring is a Java framework used to develop applications, while Spring Boot is built on top of Spring Framework to simplify application development.
+
+| Spring Framework                     | Spring Boot                    |
+| ------------------------------------ | ------------------------------ |
+| Requires more configuration          | Provides auto-configuration    |
+| More manual setup                    | Less manual setup              |
+| Server setup can be manual           | Embedded server support        |
+| Dependencies configured individually | Starter dependencies available |
+| More initial setup                   | Faster application development |
+
+## **Important: How to prepare these questions**
+
+For fresher interviews, focus especially on these topics:
+
+## **Your revision checklist**
+
+Your preparation progress
+
+**0/12**
+
+Spring Framework and its advantages
+
+IoC and Dependency Injection
+
+Spring Container and Spring Bean
+
+ApplicationContext vs BeanFactory
+
+@Component, @Service, @Repository
+
+@Autowired and Constructor Injection
+
+@Configuration and @Bean
+
+Bean Lifecycle and Bean Scope
+
+AOP and Spring MVC
+
+DispatcherServlet
+
+@Qualifier vs @Primary
+
+Spring vs Spring Boot
+
+**My suggestion:** First understand these 20 questions properly. Then move to Spring Boot annotations, REST APIs, Spring Data JPA, Hibernate, and Spring Security (JWT). These are particularly important for Java Backend Developer interviews.
