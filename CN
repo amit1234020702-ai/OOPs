@@ -1,0 +1,533 @@
+# **Computer Networks – Top 20 Must-Prepare Interview Questions**
+
+Highest Priority
+
+1. What is a Computer Network?
+2. What is the OSI Model? Explain all 7 layers.
+3. What is the difference between OSI and TCP/IP Model?
+4. What is the difference between TCP and UDP?
+5. What is the Three-Way Handshake in TCP?
+6. What is the difference between HTTP and HTTPS?
+7. What is DNS and how does it work?
+8. What is an IP Address? Explain IPv4 and IPv6.
+9. What is the difference between IP Address and MAC Address?
+10. What is the difference between Hub, Switch, and Router?
+11. What is a Port Number? Explain important port numbers.
+12. What is DHCP?
+13. What is Firewall?
+14. What is the difference between Public IP and Private IP?
+15. What is ARP?
+16. What is Subnetting and Subnet Mask?
+17. What happens when you type google.com in a browser?
+18. What is the difference between GET and POST?
+19. What are HTTP Status Codes? Explain 200, 201, 400, 401, 403, 404, 500.
+20. What is TCP Connection Termination (Four-Way Handshake)? please give me asnwer like interview
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+Computer Networks – Top 20 Interview Questions with Answers
+These answers are written in simple English, so you can speak them confidently in a Java Developer / Software Developer Fresher interview.
+
+Interview tip: Don't memorize every word. Understand the concept and explain it in 3–5 sentences.
+1. What is a Computer Network?
+Answer:
+
+A computer network is a group of two or more computers or devices connected to each other to share data, resources, and information.
+
+For example, when we connect our laptop and mobile to the same Wi-Fi network, they can communicate with each other.
+
+Example: LAN, WAN, MAN.
+2. What is the OSI Model? Explain all 7 layers.
+Answer:
+
+OSI stands for Open Systems Interconnection. It is a reference model that explains how data travels from one computer to another over a network.
+
+It has 7 layers:
+
+
+
+12·····
+
+
+
+
+
+
+
+
+
+UDP does not retransmit the lost third packet, so packets 1, 2, 4, and 5 arrive.
+
+Protocol
+TCPUDP
+
+
+
+
+Packet loss
+No lossDrop packet 3
+
+
+
+
+
+
+
+
+
+
+Give feedback
+
+Layer	Name	Function
+7	Application	Provides network services to users. Example: HTTP, FTP
+6	Presentation	Handles data encryption, decryption and compression.
+5	Session	Establishes and manages communication sessions.
+4	Transport	Provides end-to-end data delivery. Example: TCP, UDP
+3	Network	Handles logical addressing and routing. Example: IP
+2	Data Link	Handles MAC addressing and frames.
+1	Physical	Transmits raw bits through cables or signals.
+
+Interview tip: Remember this order:
+
+Application → Presentation → Session → Transport → Network → Data Link → Physical.
+3. What is the difference between OSI and TCP/IP Model?
+Answer:
+
+OSI and TCP/IP are both networking models used to understand communication between computers.
+
+The main difference is that OSI has 7 layers, whereas TCP/IP generally has 4 layers.
+OSI Model	TCP/IP Model
+7 layers	4 layers
+Reference model	Protocol suite and model
+Developed by ISO	Developed through DARPA/DoD work
+Mainly conceptual	Used in real-world networking
+
+TCP/IP 4 Layers:
+1. Application
+2. Transport
+3. Internet
+4. Network Access
+4. What is the difference between TCP and UDP?
+Answer:
+
+TCP stands for Transmission Control Protocol, and UDP stands for User Datagram Protocol.
+
+TCP is connection-oriented and provides reliable data delivery. UDP is connectionless and does not guarantee delivery.
+TCP	UDP
+Connection-oriented	Connectionless
+Reliable delivery	No delivery guarantee
+Acknowledgment is used	No acknowledgment by default
+Generally slower	Generally faster
+Maintains data order	No guaranteed ordering
+HTTP, HTTPS, FTP	DNS (commonly), online gaming, live streaming
+
+Example:
+- TCP: Downloading a file.
+- UDP: Live video streaming or online gaming.
+5. What is the Three-Way Handshake in TCP?
+Answer:
+
+The TCP Three-Way Handshake is a process used to establish a connection between a client and a server.
+
+It involves three steps:
+TCP Three-Way Handshake
+Step 1
+Client → Server
+SYN
+Client requests a connection.
+
+Step 2
+Server → Client
+SYN-ACK
+Server acknowledges and responds.
+
+Step 3
+Client → Server
+ACK
+Client acknowledges the response.
+
+
+Connection established
+
+In simple words: SYN → SYN-ACK → ACK.
+6. What is the difference between HTTP and HTTPS?
+Answer:
+
+HTTP stands for HyperText Transfer Protocol, and HTTPS stands for HyperText Transfer Protocol Secure.
+
+HTTP is used for communication between a browser and a web server, whereas HTTPS provides secure communication using TLS encryption.
+HTTP	HTTPS
+Not encrypted	Encrypted using TLS
+Less secure	More secure
+Port 80	Port 443
+Data can be intercepted more easily	Protects data during transmission
+
+Example: Banking websites use HTTPS to protect sensitive information.
+7. What is DNS and how does it work?
+Answer:
+
+DNS stands for Domain Name System.
+
+It converts human-readable domain names into IP addresses so that browsers can locate servers.
+
+Example: When we type google.com, DNS helps find the IP address associated with that domain.
+
+Working:
+1. User enters a domain name.
+2. Browser checks its DNS cache.
+3. If not found, it queries a DNS resolver.
+4. The resolver finds the IP address.
+5. The browser connects to the server.
+In simple words: DNS works like a phonebook of the internet.
+8. What is an IP Address? Explain IPv4 and IPv6.
+Answer:
+
+An IP address stands for Internet Protocol Address.
+
+It is a logical address assigned to a device or network interface to identify it and help route data across networks.
+
+There are two main versions:
+IPv4	IPv6
+32-bit address	128-bit address
+Example: 192.168.1.1	Example: 2001:db8::1
+Around 4.3 billion addresses	Extremely large address space
+Written in decimal	Written in hexadecimal
+
+Example: Your computer uses an IP address to communicate with other devices over a network.
+9. What is the difference between IP Address and MAC Address?
+Answer:
+
+An IP address is a logical address used to identify a device on an IP network, whereas a MAC address is a hardware-level address associated with a network interface.
+IP Address	MAC Address
+Logical address	Hardware-level address
+Used for routing	Used for local network delivery
+Can change	Usually fixed, but can be changed or randomized
+IPv4 is 32-bit	Typically 48-bit
+
+Example: IP address helps identify where data should go, while MAC address helps deliver frames within a local network.
+10. What is the difference between Hub, Switch, and Router?
+Answer:
+
+Hub, Switch, and Router are networking devices used to connect computers and networks.
+
+
+
+
+
+
+
+
+
+
+Hub
+
+A hub sends incoming data to all connected devices, regardless of the intended receiver.
+
+
+
+
+
+
+
+
+
+
+
+
+
+Switch
+
+A switch forwards data to the correct device using MAC addresses.
+
+
+
+
+
+
+
+
+
+
+
+
+
+Router
+
+A router connects different networks and forwards packets using IP addresses.
+
+
+
+Main difference:
+- Hub: Sends data to all devices.
+- Switch: Uses MAC addresses.
+- Router: Uses IP addresses.
+11. What is a Port Number? Explain important port numbers.
+Answer:
+
+A port number is a logical number used to identify a specific application or service running on a device.
+
+It helps the operating system deliver network data to the correct application.
+
+Important port numbers:
+Port	Protocol / Service
+20, 21	FTP
+22	SSH
+23	Telnet
+25	SMTP
+53	DNS
+80	HTTP
+110	POP3
+143	IMAP
+443	HTTPS
+3306	MySQL
+5432	PostgreSQL
+8080	Common alternative HTTP / development port
+
+Example: HTTPS generally uses port 443.
+12. What is DHCP?
+Answer:
+
+DHCP stands for Dynamic Host Configuration Protocol.
+
+It automatically assigns IP addresses and other network configuration details, such as subnet mask, default gateway, and DNS server, to devices.
+
+Working (DORA):
+1. Discover – Client searches for a DHCP server.
+2. Offer – Server offers an IP address.
+3. Request – Client requests that address.
+4. Acknowledge – Server confirms the assignment.
+Example: When you connect your mobile to Wi-Fi, DHCP automatically assigns an IP address.
+13. What is Firewall?
+Answer:
+
+A firewall is a network security system that monitors and controls incoming and outgoing network traffic based on predefined security rules.
+
+It helps protect computers and networks from unauthorized access and suspicious traffic.
+
+Example: A firewall can block unwanted connections while allowing legitimate traffic.
+14. What is the difference between Public IP and Private IP?
+Answer:
+
+A public IP address is used to identify a network or device on the public internet, whereas a private IP address is used inside a local network.
+Public IP	Private IP
+Used on the internet	Used inside local networks
+Globally routable	Not directly routable on the public internet
+Assigned by ISP or provider	Usually assigned by router/DHCP
+Must be globally unique	Can be reused in different networks
+
+Private IP ranges:
+- 10.0.0.0 – 10.255.255.255
+- 172.16.0.0 – 172.31.255.255
+- 192.168.0.0 – 192.168.255.255
+15. What is ARP?
+Answer:
+
+ARP stands for Address Resolution Protocol.
+
+It is used in IPv4 networks to find the MAC address associated with an IP address on the local network.
+
+Working:
+1. A device checks its ARP cache.
+2. If the MAC address is not found, it broadcasts an ARP request.
+3. The device with the matching IP address sends an ARP reply.
+4. The sender stores the IP-to-MAC mapping in its ARP cache.
+Example: ARP helps a computer find the MAC address of another device on the same local network.
+16. What is Subnetting and Subnet Mask?
+Answer:
+
+Subnetting is the process of dividing a large IP network into smaller networks called subnets.
+
+A subnet mask identifies which part of an IP address represents the network and which part represents the host.
+
+Example:
+
+IP Address: 192.168.1.10
+
+Subnet Mask: 255.255.255.0
+
+Here, the first three octets represent the network portion, and the last octet represents the host portion.
+
+Benefit: It helps improve network organization, IP address management, and network efficiency.
+17. What happens when you type google.com in a browser?
+Very Important for Java Backend Interviews
+Answer:
+
+When I type google.com in a browser, several steps happen behind the scenes:
+1. The browser checks its cache.
+2. DNS resolves the domain name into an IP address.
+3. The browser establishes a TCP connection with the server.
+4. If HTTPS is used, a TLS handshake takes place.
+5. The browser sends an HTTP request to the server.
+6. The server processes the request and sends an HTTP response.
+7. The browser receives HTML, CSS, JavaScript, and other resources.
+8. Finally, the browser renders the webpage.
+How a browser loads a website
+1
+
+Browser
+
+User enters google.com
+
+
+
+2
+
+DNS
+
+Finds the server IP address
+
+
+
+3
+
+TCP + TLS
+
+Establishes secure connection
+
+
+
+4
+
+HTTP Request
+
+Sends request to server
+
+
+
+5
+
+Web Server
+
+Processes the request
+
+
+
+6
+
+HTTP Response
+
+Returns website resources
+
+
+
+7
+
+Browser
+
+Renders the webpage
+
+
+
+Interview tip: This question is especially important for backend developers because it connects DNS, TCP, HTTPS, HTTP requests, servers, and responses.
+18. What is the difference between GET and POST?
+Answer:
+
+GET and POST are HTTP methods used to communicate with a server.
+
+GET is mainly used to retrieve data, whereas POST is mainly used to submit data or create a resource.
+GET	POST
+Retrieves data	Submits data
+Parameters often appear in URL	Data is commonly sent in request body
+Generally safe and idempotent	Not necessarily safe or idempotent
+Can be cached	Not cached by default
+Example: Get all users	Example: Create a new user
+
+Java Spring Boot Example:
+@GetMapping("/users")
+public List<User> getUsers() {
+    return userService.getAllUsers();
+}
+
+
+@PostMapping("/users")
+public User createUser(@RequestBody User user) {
+    return userService.saveUser(user);
+}
+
+
+19. What are HTTP Status Codes? Explain 200, 201, 400, 401, 403, 404, 500.
+Answer:
+
+HTTP status codes are three-digit numbers returned by a server to indicate the result of an HTTP request.
+Status Code	Meaning	Explanation
+200	OK	Request successful
+201	Created	New resource created successfully
+400	Bad Request	Invalid request from client
+401	Unauthorized	Authentication is required or failed
+403	Forbidden	User does not have permission
+404	Not Found	Requested resource not found
+500	Internal Server Error	Unexpected server-side error
+
+Spring Boot Examples:
+- 200: Successfully fetched users.
+- 201: Successfully created a user.
+- 400: Invalid user input.
+- 401: Invalid or missing authentication token.
+- 403: Normal user trying to access an admin-only API.
+- 404: User ID does not exist.
+- 500: Unexpected server error.
+Important interview difference:
+- 401 = Authentication problem.
+- 403 = Authorization/permission problem.
+20. What is TCP Connection Termination (Four-Way Handshake)?
+Answer:
+
+TCP Four-Way Handshake is the process used to close an established TCP connection between a client and a server.
+
+It involves four steps:
+TCP Four-Way Handshake
+Step 1
+Client → Server
+FIN
+Client requests to close the connection.
+
+Step 2
+Server → Client
+ACK
+Server acknowledges the request.
+
+Step 3
+Server → Client
+FIN
+Server is ready to close its side.
+
+Step 4
+Client → Server
+ACK
+Client acknowledges the FIN.
+
+
+Connection closed
+
+In simple words: FIN → ACK → FIN → ACK.
+
+Most Important Questions for Java Developer Interviews
+If you have limited preparation time, prioritize these:
+Priority	Question
+Very High	OSI Model
+Very High	TCP vs UDP
+Very High	Three-Way Handshake
+Very High	HTTP vs HTTPS
+Very High	DNS
+Very High	What happens when you type google.com?
+Very High	GET vs POST
+High	HTTP Status Codes
+High	IP vs MAC
+High	Port Numbers
+
+Let's practice like a real interview
+I recommend answering one question at a time. I'll check your answer, correct your English, explain missing technical points, and give you a score out of 10.
+Mock Interview – Computer Networks
+1 / 5
+
+
+
+What is a Computer Network?
+Answer in English as if you are speaking to an interviewer.
+
+Submit AnswerPreviousNext Question 
+
+My suggestion: First prepare these 20 questions, then revise DBMS, SQL, Java, OOPs, Collections, Spring Boot, and REST APIs. These are important areas for fresher Java Backend Developer interviews.
